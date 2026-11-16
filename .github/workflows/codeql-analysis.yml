@@ -28,7 +28,7 @@ on:
 jobs:
   analyze:
     name: Analyze
-    runs-on: windows-latest
+    runs-on: windows-2026
 
     strategy:
       fail-fast: false
@@ -68,13 +68,15 @@ jobs:
     #    uses a compiled language
 
     - name: Restore NuGet packages
-      run: nuget restore CryptSync.sln
+      run: nuget restore CryptSync.slnx
 
     - name: setup-msbuild
       uses: microsoft/setup-msbuild@v2
+      with:
+        vs-version: '[18.0,19.0)'
       
     - name: Build Solution
-      run: MSBuild.exe CryptSync.sln /p:Configuration=Debug /p:Platform=x64
+      run: MSBuild.exe CryptSync.slnx /p:Configuration=Debug /p:Platform=x64
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v3
